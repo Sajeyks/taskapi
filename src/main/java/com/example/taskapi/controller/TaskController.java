@@ -9,6 +9,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
 import java.util.List;
 
 @RestController
@@ -19,6 +20,11 @@ public class TaskController {
 
     public TaskController(TaskService service) {
         this.service = service;
+    }
+
+    @GetMapping("/hello")
+    public String hello(Principal principal) {
+        return "Hello " + principal.getName();
     }
 
     @GetMapping
